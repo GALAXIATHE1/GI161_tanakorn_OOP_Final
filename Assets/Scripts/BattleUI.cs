@@ -9,9 +9,11 @@ public class BattleUI : MonoBehaviour
     [SerializeField] private TMP_Text botText;
     [SerializeField] private TMP_Text infoText;
     [SerializeField] private Button endTurnButton;
+    [SerializeField] private Button restartButton;
     void Start()
     {
         endTurnButton.onClick.AddListener(OnEndTurnClicked);
+        restartButton.onClick.AddListener(OnRestartClicked);
     }
 
     // Update is called once per frame
@@ -32,15 +34,40 @@ public class BattleUI : MonoBehaviour
         }
         else
         {
-            infoText.text = "Result: " + manager.Result;
+            infoText.text = ResultMessage(manager.Result);
         }
 
         //Disable End Turn button if the battle is over
         endTurnButton.interactable = manager.Result == BattleResult.Ongoing && !manager.IsResolving;
+
+        //show RestartButton once game is over
+        restartButton.gameObject.SetActive(manager.Result != BattleResult.Ongoing);
     }
 
     private void OnEndTurnClicked()
     {
         manager.EndTurn();
+    }
+
+    private void OnRestartClicked()
+    {
+        manager.StartBattle();
+    }
+
+    private string ResultMessage(BattleResult r)
+    {
+        switch (r)
+        {
+            case BattleResult.PlayerWins:
+            return "YOU WINS!";
+
+            case BattleResult.BotWins:
+            return "YOU LOSE!";
+
+            case BattleResult.Draw:
+            return "DRAW!";
+
+            default: return "";
+        }
     }
 }
