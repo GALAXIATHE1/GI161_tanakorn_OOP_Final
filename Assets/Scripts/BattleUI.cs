@@ -29,7 +29,6 @@ public class BattleUI : MonoBehaviour
 
         if (manager.Result == BattleResult.Ongoing)
         {
-            infoText.text = "Turn " + manager.TurnNumber;
             infoText.text = manager.IsResolving ? "Revealing..." : "Turn " + manager.TurnNumber;
         }
         else
@@ -59,7 +58,7 @@ public class BattleUI : MonoBehaviour
         switch (r)
         {
             case BattleResult.PlayerWins:
-            return "YOU WINS!";
+            return "YOU WIN!";
 
             case BattleResult.BotWins:
             return "YOU LOSE!";

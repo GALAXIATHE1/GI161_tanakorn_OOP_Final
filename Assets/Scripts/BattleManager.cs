@@ -38,7 +38,7 @@ public class BattleManager : MonoBehaviour
         botDeck = Deck.CreateStarterDeck();
         Result = BattleResult.Ongoing;
         TurnNumber = 0;
-        botBrain = new RandomBrain(); // test can change between RandomBrain() and SmartBrain() to compare
+        botBrain = new SmartBrain(); // test can change between RandomBrain() and SmartBrain() to compare
         playerAttackCounts = new int[Timeline.SlotCount];
         turnsResolved = 0;
         IsResolving = false;
@@ -50,7 +50,7 @@ public class BattleManager : MonoBehaviour
     {
         TurnNumber++;
 
-        //Turn 1 ได้ Energy จาก StartingEnergy มา 6 อยู่แล้ว
+        //Turn 1 ได้ Energy จาก StartingEnergy มา 4 อยู่แล้ว
         if (TurnNumber > 1)
         {
             Player.GainEnergy(EnergyPerTurn);

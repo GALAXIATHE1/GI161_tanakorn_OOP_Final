@@ -1,6 +1,6 @@
 using UnityEngine;
 
-//Base Class สำหรับ Player กับ Bot
+//Class สำหรับสร้าง Player กับ Bot
 public class Character
 {
     public string Name {get; private set;}
