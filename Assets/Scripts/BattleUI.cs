@@ -28,6 +28,7 @@ public class BattleUI : MonoBehaviour
         if (manager.Result == BattleResult.Ongoing)
         {
             infoText.text = "Turn " + manager.TurnNumber;
+            infoText.text = manager.IsResolving ? "Revealing..." : "Turn " + manager.TurnNumber;
         }
         else
         {
@@ -35,11 +36,11 @@ public class BattleUI : MonoBehaviour
         }
 
         //Disable End Turn button if the battle is over
-        endTurnButton.interactable = manager.Result == BattleResult.Ongoing;
+        endTurnButton.interactable = manager.Result == BattleResult.Ongoing && !manager.IsResolving;
     }
 
     private void OnEndTurnClicked()
     {
-        manager.ResolveTurn();
+        manager.EndTurn();
     }
 }

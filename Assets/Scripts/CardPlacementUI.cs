@@ -8,11 +8,14 @@ public class CardPlacementUI : MonoBehaviour
     [SerializeField] private BattleManager manager;
     [SerializeField] private Transform handPanel;
     [SerializeField] private Transform slotPanel;
+    [SerializeField] private Transform botSlotPanel;
 
     private Button[] handButtons;
     private Button[] slotButtons;
+    private Button[] botSlotButtons;
     private TMP_Text[] handLabels;
     private TMP_Text[] slotLabels;
+    private TMP_Text[] botSlotLabels;
 
     private int selectedHandIndex = -1; // -1 means no card selected
     private int lastTurn = -1;
@@ -21,8 +24,10 @@ public class CardPlacementUI : MonoBehaviour
     {
         handButtons = handPanel.GetComponentsInChildren<Button>(true);
         slotButtons = slotPanel.GetComponentsInChildren<Button>(true);
+        botSlotButtons = botSlotPanel.GetComponentsInChildren<Button>(true);
         handLabels = new TMP_Text[handButtons.Length];
         slotLabels = new TMP_Text[slotButtons.Length];
+        botSlotLabels = new TMP_Text[botSlotButtons.Length];
 
         for (int i = 0; i < handButtons.Length; i++)
         {
@@ -37,6 +42,13 @@ public class CardPlacementUI : MonoBehaviour
             slotLabels[i] = slotButtons[i].GetComponentInChildren<TMP_Text>(true);
             slotButtons[i].onClick.AddListener(() => OnSlotClicked(index));
         }
+
+        for (int i = 0; i < botSlotButtons.Length; i++)
+        {
+            botSlotLabels[i] = botSlotButtons[i].GetComponentInChildren<TMP_Text>(true);
+            botSlotButtons[i].image.raycastTarget = false; // Bot slots are not clickable
+        }
+
     }
 
     // Update is called once per frame
@@ -72,8 +84,30 @@ public class CardPlacementUI : MonoBehaviour
         //show cards on Timeline, show number if empty
         for (int s = 0; s < slotButtons.Length; s++)
         {
+            // Player slot (always visible)
             Card placed = manager.BattleTimeline.GetPlayerCard(s);
             slotLabels[s].text = (placed == null) ? "Slot " + (s + 1) : placed.Name;
+
+            //bot slot (only reveal if the turn has reached that slot)
+            Card botCard = manager.BattleTimeline.GetBotCard(s);
+            bool revealed = manager.CurrentSlot >= s;
+            if (!revealed) botSlotLabels[s].text = "?";
+            else botSlotLabels[s].text = (botCard == null) ? "Empty" : botCard.Name;
+
+            //Yellow while resolving, white otherwise.
+            Color baseColor = (s == manager.CurrentSlot) ? Color.yellow : Color.white;
+
+            //Player slot: จางตอนไม่มีการ์ด, เข้มตอนมีการ์ด
+            Color playerColor = baseColor;
+            playerColor.a = (placed != null) ? 1f : 0.3f;
+            if (s == manager.CurrentSlot) playerColor.a = Mathf.Max(playerColor.a, 0.6f);
+            slotButtons[s].image.color = playerColor;
+
+            //bot จางจนกว่าจะเปิดหงายการ์ด
+            Color botColor = baseColor;
+            botColor.a = (revealed && botCard != null) ? 1f : 0.3f;
+            if (s == manager.CurrentSlot) botColor.a = Mathf.Max(botColor.a, 0.6f);
+            botSlotButtons[s].image.color = botColor;
         }
 
     }
