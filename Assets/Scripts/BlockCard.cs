@@ -12,7 +12,7 @@ public class BlockCard : Card
     public override void Resolve(Card opponentCard, Character owner, Character opponent)
     {
         owner.ConsumeChargeBuff();
-
+        //"Block" refund the energy (and the attack failed)
         if (opponentCard != null && opponentCard.Type == CardType.Attack)
         {
             owner.GainEnergy(Cost);

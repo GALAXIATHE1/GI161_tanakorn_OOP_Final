@@ -13,6 +13,7 @@ public class ParryCard : Card
     {
         int bonus = owner.ConsumeChargeBuff();
 
+        //Counter "Attack"
         if (opponentCard != null && opponentCard.Type == CardType.Attack)
         {
             opponent.TakeDamage(2 + bonus);

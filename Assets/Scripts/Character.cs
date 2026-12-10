@@ -1,5 +1,6 @@
 using UnityEngine;
 
+//Base Class สำหรับ Player กับ Bot
 public class Character
 {
     public string Name {get; private set;}
@@ -28,6 +29,7 @@ public class Character
         Hp = Mathf.Max(0, Hp - amount);
     }
 
+    //สำหรับ จ่าย Energy เพื่อเล่น Card บนมือ
     public bool TrySpendingEnergy(int amount)
     {
         if (Energy < amount)
@@ -37,16 +39,19 @@ public class Character
         return true;
     }    
 
+    //สำหรับ refill/refund energy
     public void GainEnergy(int amount)
     {
         Energy = Mathf.Min(MaxEnergy, Energy + amount);
     }
 
+    //เก็บ buff ไว้ใช้
     public void SetChargeBuff(int amount)
     {
         ChargeBuff = amount;
     }
-
+    
+    //ใช้ buff
     public int ConsumeChargeBuff()
     {
         int bonus = ChargeBuff;

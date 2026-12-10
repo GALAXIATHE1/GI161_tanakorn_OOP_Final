@@ -13,6 +13,7 @@ public class ChargeCard : Card
     {
         owner.ConsumeChargeBuff();
 
+        //"Charge" failed when get attacked
         if (opponentCard != null && opponentCard.Type == CardType.Attack)
         {
             return;

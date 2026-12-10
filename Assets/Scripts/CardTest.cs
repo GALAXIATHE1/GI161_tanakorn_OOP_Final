@@ -2,31 +2,32 @@ using UnityEngine;
 
 public class CardTest : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Character p = new Character("Player", 10, 6, 4);
         Character b = new Character("Bot", 10, 6, 4);
+        Timeline t = new Timeline();
 
-        new BlockCard().Resolve(new AttackCard(), p, b);
-        Debug.Log("Block vs Attack -> Player Energy: " + p.Energy + " (expected 5)");
+        t.SetPlayerCard(0, new ChargeCard());
+        t.SetPlayerCard(2, new AttackCard());
 
-        new ParryCard().Resolve(new AttackCard(), p, b);
-        Debug.Log("Parry vs Attack -> Bot Hp: " + b.Hp + " (expected 8)");
+        t.SetBotCard(0, new BlockCard());
 
-        new ChargeCard().Resolve(null, p, b);
-        Debug.Log("Charge alone -> bonus: " + p.ChargeBuff + " (expected 2)");
+        for (int i = 0; i < Timeline.SlotCount; i++)
+        {
+            BattleResult r = t.ResolveSlot(i, p, b);
+            Debug.Log("Slot " + i + " -> Bot Hp: " + b.Hp + ", result: " + r);
+        }
+        //Expected Bot's Hp : 10, 10, 6, 6 (got hit for 4 dmg from Charged Attack)
 
-        new AttackCard().Resolve(null, p, b);
-        Debug.Log("Charged Attack vs nothing -> Bot Hp: " + b.Hp + " (expected 4)");
-
-        new ChargeCard().Resolve(new AttackCard(), p, b);
-        Debug.Log("Charge vs Attack -> bonus: " + p.ChargeBuff + " (expected 0)");
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        //Draw from trading damage TEST
+        Character p2 = new Character("P2", 10, 6, 4);
+        Character b2 = new Character("B2", 10, 6, 4);
+        p2.TakeDamage(9);
+        b2.TakeDamage(9);
+        Timeline t2 = new Timeline();
+        t2.SetPlayerCard(0, new AttackCard());
+        t2.SetBotCard(0, new AttackCard());
+        Debug.Log("Double KO -> " + t2.ResolveSlot(0, p2, b2) + " (expected Draw)");
     }
 }
