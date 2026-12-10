@@ -37,7 +37,7 @@ public class SmartBrain : BotBrain
             Card pick = null;
             if (playerAttackRate[slot] >= 0.5f)
             {
-                //try to parry the player's attack
+                //try to parry/block the player's attack
                 pick = TakeCard(available, CardType.Parry, ref energy);
                 if (pick == null) pick = TakeCard(available, CardType.Block, ref energy);
             }
