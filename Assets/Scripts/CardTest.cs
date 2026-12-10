@@ -1,33 +1,22 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class CardTest : MonoBehaviour
 {
     void Start()
+{
+    Deck deck = Deck.CreateStarterDeck();
+    Debug.Log("Deck size: " + deck.Count + " (expected 16)");
+
+    for (int round = 1; round <= 2; round++)
     {
-        Character p = new Character("Player", 10, 6, 4);
-        Character b = new Character("Bot", 10, 6, 4);
-        Timeline t = new Timeline();
-
-        t.SetPlayerCard(0, new ChargeCard());
-        t.SetPlayerCard(2, new AttackCard());
-
-        t.SetBotCard(0, new BlockCard());
-
-        for (int i = 0; i < Timeline.SlotCount; i++)
+        List<Card> hand = deck.DrawHand(5);
+        string names = "";
+        foreach (Card c in hand)
         {
-            BattleResult r = t.ResolveSlot(i, p, b);
-            Debug.Log("Slot " + i + " -> Bot Hp: " + b.Hp + ", result: " + r);
+            names += c.Name + " ";
         }
-        //Expected Bot's Hp : 10, 10, 6, 6 (got hit for 4 dmg from Charged Attack)
-
-        //Draw from trading damage TEST
-        Character p2 = new Character("P2", 10, 6, 4);
-        Character b2 = new Character("B2", 10, 6, 4);
-        p2.TakeDamage(9);
-        b2.TakeDamage(9);
-        Timeline t2 = new Timeline();
-        t2.SetPlayerCard(0, new AttackCard());
-        t2.SetBotCard(0, new AttackCard());
-        Debug.Log("Double KO -> " + t2.ResolveSlot(0, p2, b2) + " (expected Draw)");
+        Debug.Log("Hand " + round + " (" + hand.Count + " cards): " + names);
     }
+}
 }
