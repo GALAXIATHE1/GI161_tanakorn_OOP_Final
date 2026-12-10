@@ -3,20 +3,25 @@ using System.Collections.Generic;
 
 public class CardTest : MonoBehaviour
 {
+    public BattleManager manager;
     void Start()
-{
-    Deck deck = Deck.CreateStarterDeck();
-    Debug.Log("Deck size: " + deck.Count + " (expected 16)");
-
-    for (int round = 1; round <= 2; round++)
     {
-        List<Card> hand = deck.DrawHand(5);
-        string names = "";
-        foreach (Card c in hand)
+        int safety = 0; // safety counter to prevent infinite loops
+        while (manager.Result == BattleResult.Ongoing && safety < 30)
         {
-            names += c.Name + " ";
+            safety++;
+
+            //Bot try to place cards on every slot(stupid bot)
+            for (int slot = 0; slot < Timeline.SlotCount; slot++)
+            {
+                manager.TryPlacePlayerCard(0, slot);
+            }
+
+            Debug.Log("Turn " + manager.TurnNumber + " before resolve -> Player Hp " + manager.Player.Hp + ", Energy " + manager.Player.Energy + " | Bot Hp " + manager.Bot.Hp + ", Energy " + manager.Bot.Energy);
+
+            manager.ResolveTurn();
         }
-        Debug.Log("Hand " + round + " (" + hand.Count + " cards): " + names);
+        
+        Debug.Log("Battle finished: " + manager.Result + " | Player Hp " + manager.Player.Hp + ", Bot Hp " + manager.Bot.Hp);
     }
-}
 }

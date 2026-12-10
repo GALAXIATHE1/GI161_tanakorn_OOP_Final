@@ -30,7 +30,7 @@ public class Character
     }
 
     //สำหรับ จ่าย Energy เพื่อเล่น Card บนมือ
-    public bool TrySpendingEnergy(int amount)
+    public bool TrySpendEnergy(int amount)
     {
         if (Energy < amount)
         return false;
